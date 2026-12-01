@@ -9,8 +9,9 @@
     <script>
       (function () {
         try {
+          // Standart: qorong'i rejim. Foydalanuvchi yorug'ni tanlasa, shu saqlanadi.
           var t = localStorage.getItem('ai-mastery:theme');
-          var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = t ? t === 'dark' : true;
           if (dark) document.documentElement.classList.add('dark');
         } catch (e) {}
       })();
