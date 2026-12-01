@@ -13,10 +13,10 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-5xl px-5 pb-24 sm:px-8">
       <section className="pb-14 pt-14 sm:pt-20">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+        <p className="text-[13px] font-medium tracking-wide text-accent">
           The complete AI engineering curriculum
         </p>
-        <h1 className="mt-4 max-w-3xl font-serif text-[2.6rem] font-medium leading-[1.08] tracking-tight sm:text-[3.6rem]">
+        <h1 className="mt-5 max-w-3xl font-serif text-[2.75rem] font-normal leading-[1.06] tracking-[-0.02em] sm:text-[3.9rem]">
           From your first line of Python to production AI systems.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
@@ -41,16 +41,16 @@ export default function Home() {
           </Link>
         </div>
 
-        <dl className="mt-12 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+        <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-y-8 border-t border-line pt-8 sm:grid-cols-4">
           {[
             [phases.length, 'phases'],
             [modules.length, 'modules'],
             [totalTopics, 'topics'],
             ['18', 'months'],
           ].map(([n, label]) => (
-            <div key={label} className="bg-surface px-5 py-4">
-              <dt className="font-serif text-3xl font-medium">{n}</dt>
-              <dd className="text-sm text-muted">{label}</dd>
+            <div key={label} className="pr-4">
+              <dt className="font-serif text-4xl font-normal tracking-tight">{n}</dt>
+              <dd className="mt-1 text-[13px] text-faint">{label}</dd>
             </div>
           ))}
         </dl>

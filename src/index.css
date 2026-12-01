@@ -3,59 +3,61 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --sunken: #f4f2ec;
-  --line: #e6e2d8;
-  --fg: #1c1b18;
-  --muted: #68645b;
-  --faint: #9c978c;
-  --accent: #0d7a5f;
-  --accent-soft: #e2f1eb;
-  --accent-fg: #ffffff;
-  --warn: #a15c07;
-  --warn-soft: #fbf0d9;
-  --danger: #b3382c;
-  --danger-soft: #fbe9e6;
-  --info: #2b5fb3;
-  --info-soft: #e6eefb;
+  /* Yorug' rejim — oq emas, iliq qog'oz rangi: ko'zga kam yorug'lik tushadi */
+  --bg: #f3f1eb;
+  --surface: #f8f7f3;
+  --sunken: #ebe8df;
+  --line: #d9d4c7;
+  --fg: #23211d;
+  --muted: #5e5a51;
+  --faint: #8a8579;
+  --accent: #3f57c2;
+  --accent-soft: #e3e7f6;
+  --accent-fg: #fbfbf9;
+  --warn: #8a5a14;
+  --warn-soft: #f4ead3;
+  --danger: #a33a2e;
+  --danger-soft: #f5e4e0;
+  --info: #35609a;
+  --info-soft: #e2eaf4;
 
-  --code-bg: #f6f4ee;
-  --tok-keyword: #a3296b;
-  --tok-string: #1f7a4d;
-  --tok-number: #a15c07;
-  --tok-comment: #8d887c;
-  --tok-func: #2b5fb3;
-  --tok-builtin: #7b4bc2;
+  --code-bg: #ebe8df;
+  --tok-keyword: #9b3b6b;
+  --tok-string: #2f6f4c;
+  --tok-number: #8a5a14;
+  --tok-comment: #8a8579;
+  --tok-func: #35609a;
+  --tok-builtin: #6b4fa8;
 
   color-scheme: light;
 }
 
 .dark {
-  --bg: #111210;
-  --surface: #191b18;
-  --sunken: #0b0c0a;
-  --line: #2a2d28;
-  --fg: #ecebe6;
-  --muted: #a09e95;
-  --faint: #6e6d66;
-  --accent: #4fd1a5;
-  --accent-soft: #14302a;
-  --accent-fg: #06261c;
-  --warn: #e8b04b;
-  --warn-soft: #33270f;
-  --danger: #f08a7c;
-  --danger-soft: #381a16;
-  --info: #7fb0f5;
-  --info-soft: #14233b;
+  /* Qorong'i rejim — sof qora emas, past kontrastli grafit: uzoq o'qishga mos */
+  --bg: #14161b;
+  --surface: #1a1d24;
+  --sunken: #111318;
+  --line: #2a2e38;
+  --fg: #d5d8df;
+  --muted: #9199a8;
+  --faint: #646b78;
+  --accent: #9fb2ff;
+  --accent-soft: #232b46;
+  --accent-fg: #101426;
+  --warn: #e0b56a;
+  --warn-soft: #302714;
+  --danger: #e8998c;
+  --danger-soft: #331b18;
+  --info: #92b6ea;
+  --info-soft: #16233a;
 
-  --code-bg: #161815;
-  --tok-keyword: #f08fc0;
-  --tok-string: #8fd9a8;
-  --tok-number: #e8b04b;
-  --tok-comment: #74736b;
-  --tok-func: #7fb0f5;
-  --tok-builtin: #c3a2f5;
+  --code-bg: #13151b;
+  --tok-keyword: #e6a0c8;
+  --tok-string: #9ad6b0;
+  --tok-number: #e0b56a;
+  --tok-comment: #6b7280;
+  --tok-func: #92b6ea;
+  --tok-builtin: #c5b0ee;
 
   color-scheme: dark;
 }
