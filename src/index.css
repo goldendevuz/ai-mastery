@@ -391,3 +391,17 @@ kbd {
   border-radius: 10px;
   background: #ffffff;
 }
+
+/* Maxsus scrollbar: dizaynga mos, ingichka */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--line) 80%, var(--muted)) transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--line) 80%, var(--muted));
+  border-radius: 10px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--faint); }
