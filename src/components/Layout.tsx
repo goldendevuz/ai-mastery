@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
-import { Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Bookmark, Home, Map, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import Sidebar from './Sidebar'
 import SearchDialog from './SearchDialog'
 import Logo from './Logo'
@@ -55,7 +55,7 @@ export default function Layout() {
         </div>
       )}
 
-      <div className="lg:pl-[19rem]">
+      <div className="pb-16 lg:pb-0 lg:pl-[19rem]">
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-bg/85 px-4 backdrop-blur sm:px-6">
           <button
             onClick={() => setDrawer(true)}
@@ -115,6 +115,39 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
+
+      {/* mobil pastki navigatsiya: asosiy bo'limlar bir tap uzoqlikda */}
+      <nav
+        aria-label="Primary"
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      >
+        {[
+          { to: '/', label: 'Home', icon: Home, end: true },
+          { to: '/roadmap', label: 'Roadmap', icon: Map },
+          { to: '/library', label: 'Library', icon: Bookmark },
+        ].map(({ to, label, icon: Icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              `flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${
+                isActive ? 'text-accent' : 'text-muted'
+              }`
+            }
+          >
+            <Icon size={19} />
+            {label}
+          </NavLink>
+        ))}
+        <button
+          onClick={() => setDrawer(true)}
+          className="flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted"
+        >
+          <Menu size={19} />
+          Menu
+        </button>
+      </nav>
 
       {search && <SearchDialog onClose={() => setSearch(false)} />}
     </div>

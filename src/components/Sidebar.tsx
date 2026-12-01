@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useParams } from 'react-router'
 import { Bookmark, Check, ChevronRight, Home, Lock, Map } from 'lucide-react'
 import Logo from './Logo'
-import { pad, phases, type Module } from '../data/curriculum'
-import { ASSESSMENT, hasAssessment, isPublished, lessonId, modulePublished, moduleLessons } from '../lib/content'
+import { findModule, pad, phases, phaseOf, type Module } from '../data/curriculum'
+import { ASSESSMENT, hasAssessment, isPublished, lessonId, lessons, modulePublished, moduleLessons } from '../lib/content'
 import { useStore } from '../lib/store'
 import { useAuth } from '../lib/auth'
 
@@ -14,11 +14,21 @@ const navItem = ({ isActive }: { isActive: boolean }) =>
 
 export default function Sidebar() {
   const { moduleSlug } = useParams()
+  const { done } = useStore()
   const [open, setOpen] = useState<Record<string, boolean>>(() => (moduleSlug ? { [moduleSlug]: true } : {}))
+  // Fazalar akkordeon: joriy fazadan boshqasi yopiq turadi (yo'nalish oson bo'ladi)
+  const currentModule = findModule(moduleSlug)
+  const current = currentModule ? phaseOf(currentModule).n : undefined
+  const [phaseOpen, setPhaseOpen] = useState<Record<number, boolean>>(() => (current ? { [current]: true } : {}))
 
   useEffect(() => {
     if (moduleSlug) setOpen((o) => (o[moduleSlug] ? o : { ...o, [moduleSlug]: true }))
-  }, [moduleSlug])
+    if (current) setPhaseOpen((o) => (o[current] ? o : { ...o, [current]: true }))
+  }, [moduleSlug, current])
+
+  const published = lessons.length
+  const completed = lessons.filter((l) => done[l.id]).length
+  const pct = published ? Math.round((completed / published) * 100) : 0
 
   return (
     <div className="flex h-full flex-col">
@@ -39,28 +49,50 @@ export default function Sidebar() {
           </NavLink>
         </nav>
 
-        {phases.map((phase) => (
-          <section key={phase.n} className="mt-6">
-            <h3 className="flex items-baseline gap-2 px-2.5 pb-1.5">
-              <span className="shrink-0 whitespace-nowrap font-mono text-[10.5px] font-semibold tracking-wider text-accent">
-                PHASE {pad(phase.n)}
-              </span>
-              <span className="truncate text-[11.5px] font-semibold uppercase tracking-wider text-faint">
-                {phase.title}
-              </span>
-            </h3>
-            <ul className="space-y-px">
-              {phase.modules.map((m) => (
-                <ModuleItem
-                  key={m.slug}
-                  module={m}
-                  open={!!open[m.slug]}
-                  onToggle={() => setOpen((o) => ({ ...o, [m.slug]: !o[m.slug] }))}
-                />
-              ))}
-            </ul>
-          </section>
-        ))}
+        <div className="mx-2.5 mt-5 rounded-lg bg-sunken px-3 py-2.5">
+          <div className="flex items-baseline justify-between text-[12px] text-muted">
+            <span>Your progress</span>
+            <span className="font-mono text-[11px]">
+              {completed}/{published}
+            </span>
+          </div>
+          <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
+            <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+
+        {phases.map((phase) => {
+          const isOpen = !!phaseOpen[phase.n]
+          return (
+            <section key={phase.n} className="mt-4">
+              <button
+                onClick={() => setPhaseOpen((o) => ({ ...o, [phase.n]: !o[phase.n] }))}
+                aria-expanded={isOpen}
+                className="group flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left hover:bg-sunken"
+              >
+                <span className="shrink-0 whitespace-nowrap font-mono text-[10.5px] font-semibold tracking-wider text-accent">
+                  PHASE {pad(phase.n)}
+                </span>
+                <span className="min-w-0 flex-1 truncate text-[11.5px] font-semibold uppercase tracking-wider text-faint group-hover:text-muted">
+                  {phase.title}
+                </span>
+                <ChevronRight size={13} className={`shrink-0 text-faint transition-transform ${isOpen ? 'rotate-90' : ''}`} />
+              </button>
+              {isOpen && (
+                <ul className="mt-0.5 space-y-px">
+                  {phase.modules.map((m) => (
+                    <ModuleItem
+                      key={m.slug}
+                      module={m}
+                      open={!!open[m.slug]}
+                      onToggle={() => setOpen((o) => ({ ...o, [m.slug]: !o[m.slug] }))}
+                    />
+                  ))}
+                </ul>
+              )}
+            </section>
+          )
+        })}
       </div>
     </div>
   )

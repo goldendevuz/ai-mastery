@@ -55,6 +55,7 @@ export default function LessonPage() {
 
   return (
     <div className="mx-auto flex max-w-6xl justify-center gap-12 px-5 pb-24 pt-8 sm:px-8 sm:pt-10">
+      <ReadingProgress />
       <article className="min-w-0 max-w-[46rem] flex-1">
         <nav className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">
           <span className="font-mono text-xs text-faint">PHASE {pad(phase.n)}</span>
@@ -155,6 +156,30 @@ export default function LessonPage() {
   )
 }
 
+/** Sahifa o'qilishining yuqori chizig'i: qancha o'qilgani ko'rinib turadi. */
+function ReadingProgress() {
+  const [pct, setPct] = useState(0)
+  useEffect(() => {
+    const update = () => {
+      const el = document.documentElement
+      const max = el.scrollHeight - el.clientHeight
+      setPct(max > 0 ? Math.min(100, (el.scrollTop / max) * 100) : 0)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5">
+      <div className="h-full bg-accent transition-[width] duration-150" style={{ width: `${pct}%` }} />
+    </div>
+  )
+}
+
 function Toc({ headings }: { headings: Heading[] }) {
   const [active, setActive] = useState(headings[0]?.id)
 
@@ -233,9 +258,9 @@ function Skeleton() {
   return (
     <div className="animate-pulse space-y-4" aria-label="Loading lesson">
       {[100, 92, 96, 60].map((w, i) => (
-        <div key={i} className="h-4 rounded bg-sunken" style={{ width: `${w}%` }} />
+        <div key={i} className="h-4 rounded bg-line" style={{ width: `${w}%` }} />
       ))}
-      <div className="h-40 rounded-xl bg-sunken" />
+      <div className="h-40 rounded-xl bg-line/60" />
     </div>
   )
 }
