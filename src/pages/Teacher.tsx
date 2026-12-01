@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { api, useAuth } from '../lib/auth'
 import { modules } from '../data/curriculum'
 import { ASSESSMENT, hasAssessment, isPublished, lessonId } from '../lib/content'
+import { PageHeader } from '../components/Page'
 import NotFound from './NotFound'
 
 interface Row {
@@ -51,12 +52,12 @@ export default function Teacher() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
-      <h1 className="font-serif text-3xl font-medium">Teacher panel</h1>
-      <p className="mt-2 text-sm text-muted">
-        Pick a student, then open or close lessons for them. Every lesson stays closed to a student until you open it;
-        the server enforces this.
-      </p>
+    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <PageHeader
+        eyebrow="Teacher panel"
+        title="Lesson access"
+        lede="Pick a student, then open or close lessons for them. Every lesson stays closed to a student until you open it; the server enforces this."
+      />
       {error && <p className="mt-4 text-sm text-danger">{error}</p>}
 
       <h2 className="mt-8 text-lg font-semibold">Students ({students.length})</h2>
