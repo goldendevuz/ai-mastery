@@ -57,7 +57,7 @@ export default function Teacher() {
         Pick a student, then open or close lessons for them. Every lesson stays closed to a student until you open it;
         the server enforces this.
       </p>
-      {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
+      {error && <p className="mt-4 text-sm text-danger">{error}</p>}
 
       <h2 className="mt-8 text-lg font-semibold">Students ({students.length})</h2>
       {loaded && students.length === 0 && <p className="mt-3 text-sm text-muted">No students yet.</p>}
